@@ -1,0 +1,166 @@
+import { jsPDF } from 'jspdf'
+
+/**
+ * Generates and downloads a polished vector PDF report from the displayed
+ * report object using jsPDF. Never relies on html2canvas so modern Tailwind v4
+ * CSS color functions cannot break exports.
+ */
+export function exportReportToPdf(report) {
+  const doc = new jsPDF({ unit: 'pt', format: 'a4' })
+  const pageWidth = doc.internal.pageSize.getWidth()
+  const margin = 42
+  const contentWidth = pageWidth - margin * 2
+  let y = 0
+
+  // Branded dark header banner
+  doc.setFillColor(8, 11, 22)
+  doc.rect(0, 0, pageWidth, 108, 'F')
+
+  doc.setFillColor(139, 92, 246)
+  doc.rect(0, 104, pageWidth * 0.55, 4, 'F')
+  doc.setFillColor(56, 189, 248)
+  doc.rect(pageWidth * 0.55, 104, pageWidth * 0.45, 4, 'F')
+
+  doc.setTextColor(139, 92, 246)
+  doc.setFont('helvetica', 'bold')
+  doc.setFontSize(10)
+  doc.text('DATADRIFT OBSERVATORY  •  SIMULATED DEMO REPORT', margin, 34)
+
+  doc.setTextColor(241, 245, 249)
+  doc.setFont('helvetica', 'bold')
+  doc.setFontSize(18)
+  doc.text(report.title || 'Dataset Observatory Report', margin, 62)
+
+  doc.setTextColor(148, 163, 184)
+  doc.setFont('helvetica', 'normal')
+  doc.setFontSize(9.5)
+  doc.text(
+    `ID: ${report.id}   |   Type: ${report.type}   |   Dataset: ${report.dataset}   |   Date: ${report.generatedAt}`,
+    margin,
+    84,
+  )
+
+  y = 136
+
+  // Summary section
+  doc.setTextColor(15, 23, 42)
+  doc.setFont('helvetica', 'bold')
+  doc.setFontSize(12)
+  doc.text('Executive Summary', margin, y)
+  y += 16
+
+  doc.setTextColor(71, 85, 105)
+  doc.setFont('helvetica', 'normal')
+  doc.setFontSize(10)
+  const summaryLines = doc.splitTextToSize(report.summary || '', contentWidth)
+  doc.text(summaryLines, margin, y)
+  y += summaryLines.length * 14 + 14
+
+  // Metrics boxes
+  const metrics = report.metrics || []
+  if (metrics.length > 0) {
+    const gap = 10
+    const boxWidth = (contentWidth - gap * (metrics.length - 1)) / metrics.length
+    metrics.forEach((metric, index) => {
+      const bx = margin + index * (boxWidth + gap)
+      doc.setFillColor(244, 246, 251)
+      doc.setDrawColor(203, 213, 225)
+      doc.roundedRect(bx, y, boxWidth, 48, 6, 6, 'FD')
+
+      doc.setTextColor(100, 116, 139)
+      doc.setFont('helvetica', 'normal')
+      doc.setFontSize(8.2)
+      doc.text(metric.label, bx + 10, y + 18)
+
+      doc.setTextColor(15, 23, 42)
+      doc.setFont('helvetica', 'bold')
+      doc.setFontSize(12.5)
+      doc.text(String(metric.value), bx + 10, y + 36)
+    })
+    y += 72
+  }
+
+  // Mini bar visualization of trend data
+  if (report.chartData?.length) {
+    doc.setTextColor(15, 23, 42)
+    doc.setFont('helvetica', 'bold')
+    doc.setFontSize(11)
+    doc.text('Simulated Drift Score Trajectory', margin, y)
+    y += 14
+
+    const chartHeight = 76
+    doc.setFillColor(248, 250, 252)
+    doc.setDrawColor(226, 232, 240)
+    doc.roundedRect(margin, y, contentWidth, chartHeight, 6, 6, 'FD')
+
+    const maxScore = Math.max(...report.chartData.map((d) => d.score), 0.3)
+    const barGap = 20
+    const barAreaWidth = contentWidth - 40
+    const barWidth = Math.min(48, (barAreaWidth - barGap * (report.chartData.length - 1)) / report.chartData.length)
+    const startX = margin + 20
+
+    report.chartData.forEach((pt, idx) => {
+      const barH = Math.max(8, (pt.score / maxScore) * (chartHeight - 34))
+      const x = startX + idx * (barWidth + barGap)
+      const by = y + chartHeight - 20 - barH
+
+      doc.setFillColor(pt.score >= 0.2 ? 239 : 139, pt.score >= 0.2 ? 68 : 92, pt.score >= 0.2 ? 68 : 246)
+      doc.roundedRect(x, by, barWidth, barH, 3, 3, 'F')
+
+      doc.setTextColor(71, 85, 105)
+      doc.setFontSize(7.8)
+      doc.text(`${pt.label} (${pt.score.toFixed(2)})`, x, y + chartHeight - 7)
+    })
+
+    y += chartHeight + 24
+  }
+
+  const drawBulletSection = (title, items) => {
+    if (!items?.length) return
+    if (y > 720) {
+      doc.addPage()
+      y = 48
+    }
+
+    doc.setTextColor(15, 23, 42)
+    doc.setFont('helvetica', 'bold')
+    doc.setFontSize(11.5)
+    doc.text(title, margin, y)
+    y += 14
+
+    doc.setFont('helvetica', 'normal')
+    doc.setFontSize(9.5)
+    doc.setTextColor(51, 65, 85)
+
+    items.forEach((item) => {
+      const lines = doc.splitTextToSize(`•  ${item}`, contentWidth - 8)
+      if (y + lines.length * 13 > 760) {
+        doc.addPage()
+        y = 48
+      }
+      doc.text(lines, margin + 4, y)
+      y += lines.length * 13 + 5
+    })
+    y += 10
+  }
+
+  drawBulletSection('Drift Findings', report.driftFindings)
+  drawBulletSection('Anomaly Findings', report.anomalyFindings)
+  drawBulletSection('Recommended Actions', report.recommendations)
+
+  // Footer disclaimer
+  const footerY = doc.internal.pageSize.getHeight() - 32
+  doc.setDrawColor(226, 232, 240)
+  doc.line(margin, footerY - 12, pageWidth - margin, footerY - 12)
+  doc.setTextColor(100, 116, 139)
+  doc.setFont('helvetica', 'italic')
+  doc.setFontSize(8.2)
+  doc.text(
+    'Note: Simulated frontend demo output generated by DataDrift Observatory. No real statistical backend or ML model was executed.',
+    margin,
+    footerY,
+  )
+
+  const safeSlug = (report.id || 'report').toLowerCase().replace(/[^a-z0-9-]/g, '-')
+  doc.save(`datadrift-${safeSlug}.pdf`)
+}

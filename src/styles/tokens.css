@@ -1,0 +1,195 @@
+/* ==========================================================================
+   DataDrift Observatory — Core Design Tokens
+   Single source of truth for colors, themes, accents, spacing, typography,
+   radii, shadows, gradients, and motion timing.
+   ========================================================================== */
+
+:root {
+  /* Core Palette (Default Dark Theme) */
+  --dd-bg: #080b16;
+  --dd-sidebar: #101629;
+  --dd-card: #151d32;
+  --dd-card-elevated: #1b2540;
+  --dd-card-hover: #1e2947;
+  --dd-input: #0e1425;
+
+  /* Brand & Semantic Colors */
+  --dd-primary: #8b5cf6;
+  --dd-primary-hover: #9f7aea;
+  --dd-primary-soft: rgba(139, 92, 246, 0.14);
+  --dd-primary-border: rgba(139, 92, 246, 0.32);
+
+  --dd-secondary: #38bdf8;
+  --dd-secondary-hover: #56ccf9;
+  --dd-secondary-soft: rgba(56, 189, 248, 0.14);
+  --dd-secondary-border: rgba(56, 189, 248, 0.32);
+
+  --dd-success: #22c55e;
+  --dd-success-soft: rgba(34, 197, 94, 0.14);
+  --dd-success-border: rgba(34, 197, 94, 0.32);
+
+  --dd-warning: #f59e0b;
+  --dd-warning-soft: rgba(245, 158, 11, 0.14);
+  --dd-warning-border: rgba(245, 158, 11, 0.32);
+
+  --dd-critical: #ef4444;
+  --dd-critical-soft: rgba(239, 68, 68, 0.14);
+  --dd-critical-border: rgba(239, 68, 68, 0.32);
+
+  /* Typography / Foreground Hierarchy */
+  --dd-text-primary: #f1f5f9;
+  --dd-text-secondary: #94a3b8;
+  --dd-text-muted: #64748b;
+  --dd-text-inverse: #080b16;
+
+  /* Borders & Dividers */
+  --dd-border-subtle: rgba(148, 163, 184, 0.11);
+  --dd-border-default: rgba(148, 163, 184, 0.18);
+  --dd-border-strong: rgba(148, 163, 184, 0.3);
+
+  /* Glass Surfaces */
+  --dd-glass-bg: rgba(21, 29, 50, 0.72);
+  --dd-glass-sidebar: rgba(16, 22, 41, 0.9);
+  --dd-glass-topbar: rgba(8, 11, 22, 0.78);
+  --dd-glass-blur: 16px;
+  --dd-hover-overlay: rgba(255, 255, 255, 0.045);
+
+  /* Gradients */
+  --dd-gradient-brand: linear-gradient(135deg, #8b5cf6 0%, #6366f1 48%, #38bdf8 100%);
+  --dd-gradient-brand-soft: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.18) 0%,
+    rgba(56, 189, 248, 0.11) 100%
+  );
+  --dd-gradient-card: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.045) 0%,
+    rgba(255, 255, 255, 0.01) 100%
+  );
+  --dd-gradient-border: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.45) 0%,
+    rgba(56, 189, 248, 0.35) 100%
+  );
+  --dd-gradient-ambient:
+    radial-gradient(ellipse 60% 45% at 15% -5%, rgba(139, 92, 246, 0.18), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 88% 5%, rgba(56, 189, 248, 0.13), transparent 60%),
+    radial-gradient(ellipse 45% 35% at 50% 100%, rgba(139, 92, 246, 0.08), transparent 60%);
+
+  /* Shadows & Subtle Glows */
+  --dd-shadow-sm: 0 2px 8px rgba(4, 6, 14, 0.35);
+  --dd-shadow-card:
+    0 12px 32px -12px rgba(4, 6, 14, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --dd-shadow-elevated:
+    0 20px 48px -16px rgba(4, 6, 14, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --dd-glow-primary: 0 0 0 1px rgba(139, 92, 246, 0.25), 0 8px 28px -6px rgba(139, 92, 246, 0.38);
+  --dd-glow-secondary: 0 0 0 1px rgba(56, 189, 248, 0.25), 0 8px 28px -6px rgba(56, 189, 248, 0.32);
+  --dd-glow-success: 0 0 0 1px rgba(34, 197, 94, 0.22), 0 8px 24px -8px rgba(34, 197, 94, 0.28);
+  --dd-glow-critical: 0 0 0 1px rgba(239, 68, 68, 0.25), 0 8px 24px -8px rgba(239, 68, 68, 0.3);
+
+  /* Font Families */
+  --dd-font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --dd-font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --dd-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radii */
+  --dd-radius-sm: 0.5rem;
+  --dd-radius-md: 0.75rem;
+  --dd-radius-lg: 1rem;
+  --dd-radius-xl: 1.25rem;
+  --dd-radius-full: 9999px;
+
+  /* Layout Dimensions */
+  --dd-sidebar-width: 16.5rem;
+  --dd-sidebar-collapsed: 4.75rem;
+  --dd-topbar-height: 4.25rem;
+
+  /* Motion & Transitions */
+  --dd-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dd-duration-fast: 150ms;
+  --dd-duration-base: 220ms;
+  --dd-duration-slow: 360ms;
+
+  /* Z-Index Layers */
+  --dd-z-base: 1;
+  --dd-z-topbar: 30;
+  --dd-z-sidebar: 40;
+  --dd-z-backdrop: 45;
+  --dd-z-drawer: 50;
+  --dd-z-modal: 60;
+  --dd-z-tooltip: 70;
+  --dd-z-toast: 80;
+}
+
+/* Light theme overrides — clean high-contrast observatory daylight palette */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --dd-bg: #f4f6fb;
+  --dd-sidebar: #ffffff;
+  --dd-card: #ffffff;
+  --dd-card-elevated: #f8fafc;
+  --dd-card-hover: #eef2ff;
+  --dd-input: #f8fafc;
+
+  --dd-text-primary: #0f172a;
+  --dd-text-secondary: #475569;
+  --dd-text-muted: #64748b;
+  --dd-text-inverse: #ffffff;
+
+  --dd-border-subtle: rgba(15, 23, 42, 0.08);
+  --dd-border-default: rgba(15, 23, 42, 0.14);
+  --dd-border-strong: rgba(15, 23, 42, 0.24);
+
+  --dd-glass-bg: rgba(255, 255, 255, 0.88);
+  --dd-glass-sidebar: rgba(255, 255, 255, 0.94);
+  --dd-glass-topbar: rgba(244, 246, 251, 0.88);
+  --dd-hover-overlay: rgba(15, 23, 42, 0.05);
+
+  --dd-gradient-card: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(248, 250, 252, 0.92) 100%
+  );
+  --dd-gradient-ambient:
+    radial-gradient(ellipse 60% 45% at 15% -5%, rgba(139, 92, 246, 0.1), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 88% 5%, rgba(56, 189, 248, 0.09), transparent 60%);
+
+  --dd-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --dd-shadow-card: 0 10px 28px -12px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --dd-shadow-elevated: 0 20px 42px -14px rgba(15, 23, 42, 0.18);
+}
+
+/* Accent Color Presets */
+:root[data-accent='blue'] {
+  --dd-primary: #3b82f6;
+  --dd-primary-hover: #60a5fa;
+  --dd-primary-soft: rgba(59, 130, 246, 0.15);
+  --dd-primary-border: rgba(59, 130, 246, 0.34);
+  --dd-secondary: #22d3ee;
+  --dd-secondary-soft: rgba(34, 211, 238, 0.14);
+  --dd-secondary-border: rgba(34, 211, 238, 0.32);
+  --dd-gradient-brand: linear-gradient(135deg, #3b82f6 0%, #0ea5e9 50%, #22d3ee 100%);
+  --dd-gradient-brand-soft: linear-gradient(
+    135deg,
+    rgba(59, 130, 246, 0.18) 0%,
+    rgba(34, 211, 238, 0.11) 100%
+  );
+  --dd-glow-primary: 0 0 0 1px rgba(59, 130, 246, 0.25), 0 8px 28px -6px rgba(59, 130, 246, 0.38);
+}
+
+:root[data-accent='emerald'] {
+  --dd-primary: #10b981;
+  --dd-primary-hover: #34d399;
+  --dd-primary-soft: rgba(16, 185, 129, 0.15);
+  --dd-primary-border: rgba(16, 185, 129, 0.34);
+  --dd-secondary: #38bdf8;
+  --dd-gradient-brand: linear-gradient(135deg, #10b981 0%, #06b6d4 52%, #38bdf8 100%);
+  --dd-gradient-brand-soft: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.18) 0%,
+    rgba(56, 189, 248, 0.11) 100%
+  );
+  --dd-glow-primary: 0 0 0 1px rgba(16, 185, 129, 0.25), 0 8px 28px -6px rgba(16, 185, 129, 0.36);
+}

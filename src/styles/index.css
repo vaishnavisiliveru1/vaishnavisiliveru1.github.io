@@ -1,0 +1,257 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme='dark'], [data-theme='dark'] *));
+
+/* Map CSS custom properties to Tailwind v4 theme utilities */
+@theme inline {
+  --color-bg: var(--dd-bg);
+  --color-sidebar: var(--dd-sidebar);
+  --color-card: var(--dd-card);
+  --color-card-elevated: var(--dd-card-elevated);
+  --color-card-hover: var(--dd-card-hover);
+  --color-input: var(--dd-input);
+
+  --color-primary: var(--dd-primary);
+  --color-primary-hover: var(--dd-primary-hover);
+  --color-secondary: var(--dd-secondary);
+  --color-secondary-hover: var(--dd-secondary-hover);
+  --color-success: var(--dd-success);
+  --color-warning: var(--dd-warning);
+  --color-critical: var(--dd-critical);
+
+  --color-fg: var(--dd-text-primary);
+  --color-fg-secondary: var(--dd-text-secondary);
+  --color-fg-muted: var(--dd-text-muted);
+
+  --color-border-subtle: var(--dd-border-subtle);
+  --color-border-default: var(--dd-border-default);
+  --color-border-strong: var(--dd-border-strong);
+
+  --font-sans: var(--dd-font-sans);
+  --font-display: var(--dd-font-display);
+  --font-mono: var(--dd-font-mono);
+
+  --radius-sm: var(--dd-radius-sm);
+  --radius-md: var(--dd-radius-md);
+  --radius-lg: var(--dd-radius-lg);
+  --radius-xl: var(--dd-radius-xl);
+
+  --shadow-card: var(--dd-shadow-card);
+  --shadow-elevated: var(--dd-shadow-elevated);
+  --shadow-glow-primary: var(--dd-glow-primary);
+  --shadow-glow-secondary: var(--dd-glow-secondary);
+}
+
+@layer base {
+  html {
+    background-color: var(--dd-bg);
+    color: var(--dd-text-primary);
+    font-family: var(--dd-font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--dd-bg);
+    background-image: var(--dd-gradient-ambient);
+    background-attachment: fixed;
+    color: var(--dd-text-primary);
+    overflow-x: clip;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--dd-font-display);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: rgba(139, 92, 246, 0.35);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--dd-secondary);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.25);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(139, 92, 246, 0.45);
+  }
+}
+
+/* ==========================================================================
+   Reusable Design System Surface & Visual Utilities
+   ========================================================================== */
+
+.dd-glass-card {
+  background: var(--dd-gradient-card), var(--dd-glass-bg);
+  backdrop-filter: blur(var(--dd-glass-blur));
+  -webkit-backdrop-filter: blur(var(--dd-glass-blur));
+  border: 1px solid var(--dd-border-subtle);
+  box-shadow: var(--dd-shadow-card);
+}
+
+.dd-glass-sidebar {
+  background: var(--dd-glass-sidebar);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid var(--dd-border-subtle);
+}
+
+.dd-glass-topbar {
+  background: var(--dd-glass-topbar);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--dd-border-subtle);
+}
+
+.dd-surface-solid {
+  background: var(--dd-card);
+  border: 1px solid var(--dd-border-subtle);
+  box-shadow: var(--dd-shadow-card);
+}
+
+.dd-gradient-btn {
+  background: var(--dd-gradient-brand);
+  box-shadow: var(--dd-glow-primary);
+  transition:
+    transform var(--dd-duration-fast) var(--dd-ease-out),
+    box-shadow var(--dd-duration-base) var(--dd-ease-out),
+    filter var(--dd-duration-fast) var(--dd-ease-out);
+}
+
+.dd-gradient-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.35),
+    0 12px 32px -6px rgba(139, 92, 246, 0.5);
+  transform: translateY(-1px);
+}
+
+.dd-gradient-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.dd-card-interactive {
+  transition:
+    border-color var(--dd-duration-base) var(--dd-ease-out),
+    transform var(--dd-duration-base) var(--dd-ease-out),
+    box-shadow var(--dd-duration-base) var(--dd-ease-out),
+    background-color var(--dd-duration-base) var(--dd-ease-out);
+}
+
+.dd-card-interactive:hover {
+  border-color: var(--dd-primary-border);
+  transform: translateY(-2px);
+  box-shadow: var(--dd-shadow-elevated), 0 0 28px -12px rgba(139, 92, 246, 0.28);
+}
+
+.dd-glow-primary {
+  box-shadow: var(--dd-glow-primary);
+}
+
+.dd-glow-secondary {
+  box-shadow: var(--dd-glow-secondary);
+}
+
+.dd-glow-success {
+  box-shadow: var(--dd-glow-success);
+}
+
+.dd-glow-critical {
+  box-shadow: var(--dd-glow-critical);
+}
+
+.dd-text-gradient {
+  background: var(--dd-gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dd-bg-brand {
+  background-image: var(--dd-gradient-brand);
+}
+
+.dd-bg-brand-soft {
+  background-image: var(--dd-gradient-brand-soft);
+}
+
+.dd-subtle-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+:root[data-theme='light'] .dd-subtle-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+}
+
+.dd-font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Shimmer loading skeleton */
+@keyframes dd-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.dd-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0.08) 25%,
+    rgba(148, 163, 184, 0.16) 50%,
+    rgba(148, 163, 184, 0.08) 75%
+  );
+  background-size: 200% 100%;
+  animation: dd-shimmer 1.6s ease-in-out infinite;
+}
+
+/* Subtle floating animation for landing hero visual cards */
+@keyframes dd-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.dd-float {
+  animation: dd-float 6s ease-in-out infinite;
+}
+
+.dd-float-delayed {
+  animation: dd-float 7.5s ease-in-out infinite;
+  animation-delay: 1.2s;
+}
